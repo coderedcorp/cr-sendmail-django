@@ -19,6 +19,8 @@ jobs:
           python-version: ${{ matrix.python }}
       - name: pip install
         run: pip install -r requirements-dev.txt
+      - name: pytest
+        run: pytest
       - name: ruff check
         run: ruff check .
       - name: ruff format

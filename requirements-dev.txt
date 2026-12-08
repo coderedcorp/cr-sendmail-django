@@ -1,3 +1,7 @@
+-e .
 build
+pytest
+pytest-cov
+pytest-django
 ruff
 mypy

@@ -29,13 +29,20 @@ NOTE: this package does not send mail on its own. It requires a fully configured
 
 This package uses Python logging to logger named `cr-sendmail-django`. To see log output, configure [Django logging](https://docs.djangoproject.com/en/stable/howto/logging/).
 
-
 ## Compatibility with `django_sendmail_backend`
 
 This package also provides a drop-in replacement for `django_sendmail_backend` package, for existing sites without modification.
 
 ```python
 EMAIL_BACKEND = "django_sendmail_backend.backends.EmailBackend"
+```
+
+## Tests
+
+Run the test suite from the repository root with:
+
+```
+pytest
 ```
 
 ## Credits
