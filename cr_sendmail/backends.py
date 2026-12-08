@@ -14,6 +14,10 @@ from django.core.mail.message import sanitize_address
 LOGGER = logging.getLogger("cr-sendmail-django")
 
 
+class SendmailException(Exception):
+    """Custom exception for `cr-sendmail-backend` errors."""
+
+
 class SendmailBackend(BaseEmailBackend):
     def send_messages(self, email_messages) -> int:
         """
@@ -49,15 +53,17 @@ class SendmailBackend(BaseEmailBackend):
             LOGGER.debug("stdout: %r", stdout)
             LOGGER.debug("stderr: %r", stderr)
         # Handle python errors.
-        except Exception as err:
+        except Exception:
             LOGGER.exception("Error invoking sendmail.")
             if not self.fail_silently:
-                raise err
+                raise
             return False
         # Handle subprocess failure.
         if p.returncode != 0:
             if not self.fail_silently:
                 error = stderr if stderr else stdout
-                raise Exception(f"Sendmail failed with error: {error!r}")
+                raise SendmailException(
+                    f"Sendmail failed with error: {error!r}"
+                )
             return False
         return True
