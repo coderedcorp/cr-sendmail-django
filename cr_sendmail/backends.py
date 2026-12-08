@@ -2,12 +2,14 @@
 Django email backend that invokes the system ``sendmail`` binary.
 """
 
+import email
 import logging
 from subprocess import PIPE
 from subprocess import Popen
 
 from django.conf import settings
 from django.core.mail.backends.base import BaseEmailBackend
+from django.core.mail.message import MIMEMixin
 from django.core.mail.message import sanitize_address
 
 
@@ -49,7 +51,17 @@ class SendmailBackend(BaseEmailBackend):
             LOGGER.debug("Message:\n---\n%s", m)
             LOGGER.info("Subprocess: %s", args)
             p = Popen(args, stdin=PIPE, stdout=PIPE, stderr=PIPE)
-            stdout, stderr = p.communicate(input=m.as_bytes(linesep="\r\n"))
+            # Django >= 6.0
+            if isinstance(m, email.message.EmailMessage):
+                message_bytes = m.as_bytes(
+                    policy=m.policy.clone(linesep="\r\n")
+                )
+            # Django < 6.0
+            elif isinstance(m, MIMEMixin):
+                message_bytes = m.as_bytes(linesep="\r\n")
+            else:
+                raise TypeError(f"Unknown email message type: {m!r}")
+            stdout, stderr = p.communicate(input=message_bytes)
             LOGGER.debug("stdout: %r", stdout)
             LOGGER.debug("stderr: %r", stderr)
             # Handle subprocess failure.
