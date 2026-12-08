@@ -54,7 +54,7 @@ class SendmailBackendTests(TestCase):
                 EMAIL_BACKEND="cr_sendmail.backends.SendmailBackend",
                 SENDMAIL_BINARY="does_not_exist",
             ),
-            self.assertRaises(Exception),
+            self.assertRaises(Exception),  # noqa: B017
         ):
             send_mail(
                 "Test subject",
