@@ -56,8 +56,9 @@ exclude = [
 
 [tool.pytest.ini_options]
 DJANGO_SETTINGS_MODULE = "testproject.settings"
+pythonpath = "."
 junit_family = "xunit2"
-addopts = "--cov wagtail-flexible-forms --cov-report html --cov-report xml --junitxml junit/test-results.xml"
+addopts = "--cov cr_sendmail --cov-report html --cov-report xml --junitxml junit/test-results.xml"
 python_files = "tests.py test_*.py"
 
 [tool.ruff]
